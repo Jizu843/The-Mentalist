@@ -1,1 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Observador — Curso de Mentalismo</title>
+    <meta name="description" content="Curso de mentalismo en cuatro bloques progresivos: observación, sugestión, forzaje y rutina. Técnica, ética y silencio. Sin afirmaciones paranormales.">
+    <meta name="theme-color" content="#0a0a0c">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Crect%20width='24'%20height='24'%20rx='5'%20fill='%230a0a0c'/%3E%3Ccircle%20cx='12'%20cy='12'%20r='5'%20fill='none'%20stroke='%23ece8df'%20stroke-width='1.8'/%3E%3Ccircle%20cx='12'%20cy='12'%20r='1.6'%20fill='%23ece8df'/%3E%3C/svg%3E">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+
+    <!-- type="module": se ejecuta con el DOM ya parseado. Requiere servidor local (Live Server). -->
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <!-- Sprite de iconos: se queda inline (externalizarlo rompe <use> en algunos Safari) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="i-mask" viewBox="0 0 24 24"><path d="M7 8C9 6.5 15 6.5 17 8c1.5 2.5 1.5 5.5 0 7.5-2 2-8 2-10 0C5.5 13.5 5.5 10.5 7 8Z"/><path d="M8.5 10.5Q12 11.5 15.5 10.5M8.5 13Q12 14 15.5 13"/><path d="M7 9C4.5 9 4 12 6.5 13M17 9c2.5 0 3 3 .5 4"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    </svg>
+
+    <!-- ================= NAV ================= -->
+    <header id="nav">
+      <div class="wrap">
+        <a class="wordmark" href="#inicio"><svg class="ic"><use href="#i-mask"/></svg>EL OBSERVADOR</a>
+        <nav class="navlinks" aria-label="Secciones">
+          <a href="#temario" data-spy>Temario</a>
+          <a href="#metodo" data-spy>Método</a>
+          <a href="#silencio" data-spy>Silencio</a>
+        </nav>
+        <a class="btn btn-solid btn-sm" href="#temario">Empezar el bloque 01</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- ================= HERO ================= -->
+      <section class="hero" id="inicio">
+        <div class="wrap hero-grid">
+          <div>
+            <p class="eyebrow">Curso de mentalismo · método del silencio</p>
+            <h1>Observa todo.<br><em>No digas nada.</em></h1>
+            <p class="lead">El mentalismo empieza donde termina el ruido: en la atención. Un temario en cuatro bloques progresivos para aprender a leer personas — con técnica, ética y la boca cerrada.</p>
+            <div class="cta-row">
+              <a class="btn btn-solid" href="#temario">Ver el temario <svg class="ic"><use href="#i-arrow"/></svg></a>
+              <a class="btn btn-ghost" href="#metodo">El método</a>
+            </div>
+            <p class="hero-meta"><b>04</b> BLOQUES · <b>16</b> LECCIONES · <b>6 H 45</b> · <b>00</b> PODERES</p>
+          </div>
+
+          <figure class="retrato treated" id="retrato">
+            <span class="tick tl"></span>
+            <span class="tick tr"></span>
+            <span class="tick bl"></span>
+            <span class="tick br"></span>
+
+            <div class="retrato-img" id="imgWrap">
+              <img id="obsImg" src="assets/img/observador.svg" alt="Ilustración lineal del Observador: un hombre con mascarilla que guarda silencio" decoding="async">
+            </div>
+
+            <div class="img-fallback" id="imgFallback" hidden>
+              <div>
+                <svg class="ic"><use href="#i-eye"/></svg>
+                <p>IMAGEN NO DISPONIBLE<br>assets/img/observador.svg</p>
+                <div class="fb-actions">
+                  <button class="mini-btn" id="imgRetry" type="button">REINTENTAR</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- figcaption envuelve las dos filas: debe ser primer o último hijo de figure -->
+            <figcaption>
+              <div class="retrato-cap">
+                <span>REG. 001 — EL OBSERVADOR</span>
+                <span class="estado"><i></i>EN SILENCIO</span>
+              </div>
+              <div class="retrato-tools">
+                <span>ILUSTRACIÓN PROPIA · SVG</span>
+                <button class="mini-btn" id="toneBtn" type="button" aria-pressed="true">VER ORIGINAL</button>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ================= PRINCIPIOS ================= -->
+      <section class="principios">
+        <div class="wrap">
+          <div class="principio" data-rev>
+            <span class="n">01</span>
+            <h3>Observar</h3>
+            <p>La información siempre está a la vista: postura, ritmo, respiración. Primero se mira; después se entiende.</p>
+          </div>
+          <div class="principio" data-rev>
+            <span class="n">02</span>
+            <h3>Escuchar</h3>
+            <p>Quien habla entrega datos. Quien calla los recibe. En cada intercambio, sé el segundo.</p>
+          </div>
+          <div class="principio" data-rev>
+            <span class="n">03</span>
+            <h3>Callar</h3>
+            <p>El método no se exhibe. El asombro se protege con silencio, y el silencio se entrena.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TEMARIO ================= -->
+      <section class="temario" id="temario">
+        <div class="wrap">
+          <div class="sec-head" data-rev>
+            <p class="eyebrow">El temario</p>
+            <h2>Cuatro bloques. Un camino.</h2>
+            <p>Cada bloque se desbloquea al completar el anterior. Puedes leerlo todo desde ya; practicar, en orden. Marca las lecciones que vayas terminando: tu progreso queda guardado en este navegador.</p>
+          </div>
+
+          <div class="resumen" data-rev>
+            <div>
+              <span class="lbl">TU PROGRESO</span>
+              <span class="count"><span id="pCount">0</span><small> / <span id="pTotal">16</span></small></span>
+            </div>
+            <div class="pmid">
+              <div class="pbar"><i id="pBar"></i></div>
+              <div class="pmeta"><span id="pState">SIN EMPEZAR</span><span id="pPct">0%</span></div>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="resetBtn" type="button">Reiniciar progreso</button>
+          </div>
+
+          <div class="bloques" data-rev>
+            <!-- Bloque 01 -->
+            <article class="bloque" data-b="0">
+              <h3 class="b-h">
+                <button class="b-head" type="button" aria-expanded="false" aria-controls="bp0">
+                  <span class="b-num">01</span>
+                  <span>
+                    <span class="b-title">Fundamentos</span>
+                    <span class="b-desc">La base del oficio: aprender a mirar, escuchar y callar. Sin poderes: atención entrenada.</span>
+                  </span>
+                  <span class="b-side">
+                    <span class="chip b-chip"><i></i>Disponible</span>
+                    <span class="b-meta">4 LECCIONES · 1 H 20 · <span class="b-count">0/4</span></span>
+                  </span>
+                  <svg class="ic b-chev"><use href="#i-chev"/></svg>
+                </button>
+              </h3>
+              <!-- El doble <div> es necesario para el truco de animación grid 0fr → 1fr -->
+              <div class="b-panel" id="bp0">
+                <div>
+                  <div class="b-inner">
+                    <div class="b-bar"><i></i></div>
+                    <ol>
+                      <li>
+                        <button class="leccion" type="button" data-l="0-0" aria-pressed="false">
+                          <span class="box"><svg class="ic"><use href="#i-check"/></svg></span>
+                          <span class="l-n">1.1</span>
+                          <span class="l-t">Observación y calibración</span>
+                          <span class="l-d">18 min</span>
+                        </button>
+                      </li>
+                      <li>
+                        <button class="leccion" type="button" data-l="0-1" aria-pressed="false">
+                          <span class="box"><svg class="ic"><use href="#i-check"/></svg></span>
+                          <span class="l-n">1.2</span>
+                          <span class="l-t">Psicología de la sugestión</span>
+                          <span class="l-d">24 min</span>
+                        </button>
+                      </li>
+                      <li>
+                        <button class="leccion" type="button" data-l="0-2" aria-pressed="false">
+                          <span class="box"><svg class="ic"><use href="#i-check"/></svg></span>
+                          <span class="l-n">1.3</span>
+                          <span class="l-t">Lectura en frío: el arte de escuchar</span>
+                          <span class="l-d">22 min</span>
+                        </button>
+                      </li>
+                      <li>
+                        <button class="leccion" type="button" data-l="0-3" aria-pressed="false">
+                          <span class="box"><svg class="ic"><use href="#i-check"/></svg></span>
+                          <span class="l-n">1.4</span>
+                          <span class="l-t">Ética y consentimiento</span>
+                          <span class="l-d">16 min</span>
+                        </button>
+                      </li>
+                    </ol>
+                    <p class="b-locknote" hidden>
+                      <svg class="ic"><use href="#i-lock"/></svg>
+                      Completa el bloque anterior para marcar lecciones.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Bloque 02 -->
+            <article class="bloque" data-b="1">
+              <h3 class="b-h">
+                <button class="b-head" type="button" aria-expanded="false" aria-controls="bp1">
+                  <span class="b-num">02</span>
+                  <span>
+                    <span class="b-title">Técnicas nucleares</span>
+                    <span class="b-desc">Las palancas invisibles: cómo se diseña una «elección libre» y cómo se conoce un secreto sin mirarlo.</span>
+                  </span>
+                  <span class="b-side">
+                    <span class="chip b-chip"><i></i>Bloqueado</span>
+                    <span class="b-meta">4 LECCIONES · 2 H 05 · <span class="b-count">0/4</span></span>
+                  </span>
+                  <svg class="ic b-chev"><use href="#i-chev"/></svg>
+                </button>
+              </h3>
+              <div class="b-panel" id="bp1">
+                <div>
+                  <div class="b-inner">
+                    <div class="b-bar"><i></i></div>
+                    <ol>
+                      <li>
+                        <button class="leccion" type="button" data-l="1-0" aria-pressed="false">
+                          <span class="box"><svg class="ic"><use href="#i-check"/></svg></span>
+                          <span class="l-n">2.1</span>
+                          <span class="l-t">Forzaje psicológico</span>
+                          <span class="l-d">30 min</span>
+                        </button>
+                      </li>
+                      <li>
+                        <button class="leccion" type="button" data-l="1-1" aria-pressed="false">
+                          <span class="box"><svg class="ic"><use href="#i-check"/></svg></span>
+                          <span class="l-n">2.2</span>
+                          <span class="l-t">Equivoque: la fuerza del mago</span>
+                          <span class="l-d">28 min</span>
+                        </button>
+                      </li>
+                      <li>
+                        <button class="leccion" type="button" data-l="1-2" aria-pressed="false">
+                          <span class="box"><svg class="ic"><use href="#i-check"/></svg></span>
+                          <span class="l-n">2.3</span>
+                          <span class="l-t">Vistazos y billetes (peek &amp; billet)</span>
+                          <span class="l-d">35 min</span>
+                        </button>
+                      </li>
+                      <li>
+                        <button class="leccion" type="button" data-l="1-3" aria-pressed="false">
+                          <span class="box"><svg class="ic"><use href="#i-check"/></svg></span>
+                          <span class="l-n">2.4</span>
+                          <span class="l-t">El uno-por-delante (one-ahead)</span>
+                          <span class="l-d">32 min</span>
+                        </button>
+                      </li>
+                    </ol>
+                    <p class="b-locknote" hidden>
+                      <svg class="ic"><use href="#i-lock"/></svg>
+                      Completa el bloque anterior para marcar lecciones.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Bloque 03 -->
+            <article class="bloque" data-b="2">
+              <h3 class="b-h">
+                <button class="b-head" type="button" aria-expanded="false" aria-controls="bp2">
+                  <span class="b-num">03</span>
+                  <span>
+                    <span class="b-title">Construcción de rutinas</span>
+                    <span class="b-desc">Unir técnicas en una pieza continua: ritmo, salidas de emergencia y atención dirigida.</span>
+                  </span>
+                  <span class="b-side">
+                    <span class="chip b-chip"><i></i>Bloqueado</span>
+                    <span class="b-meta">4 LECCIONES · 1 H 50 · <span class="b-count">0/4</span></span>
+                  </span>
+                  <svg class="ic b-chev"><use href="#i-chev"/></svg>
+                </button>
+              </h3>
+              <div class="b-panel" id="bp2">
+                <div>
+                  <div class="b-inner">
+                    <div class="b-bar"><i></i></div>
+                    <ol>
+                      <li>
+                        <button class="leccion" type="button" data-l="2-0" aria-pressed="false">
+                          <span class="box"><svg class="ic"><use href="#i-check"/></svg></span>
+                          <span class="l-n">3.1</span>
+                          <span class="l-t">Estructura y ritmo de una rutina</span>
+                          <span class="l-d">26 min</span>
+                        </button>
+                      </li>
+                      <li>
+                        <button class="leccion" type="button" data-l="2-1" aria-pressed="false">
+                          <span class="box"><svg class="ic"><use href="#i-check"/></svg></span>
+                          <span class="l-n">3.2</span>
+                          <span class="l-t">Gestión del fallo: los «outs»</span>
+                          <span class="l-d">24 min</span>
+                        </button>
+                      </li>
+                      <li>
+                        <button class="leccion" type="button" data-l="2-2" aria-pressed="false">
+                          <span class="box"><svg class="ic"><use href="#i-check"/></svg></span>
+                          <span class="l-n">3.3</span>
+                          <span class="l-t">Misdirection verbal</span>
+                          <span class="l-d">30 min</span>
+                        </button>
+                      </li>
+                      <li>
+                        <button class="leccion" type="button" data-l="2-3" aria-pressed="false">
+                          <span class="box"><svg class="ic"><use href="#i-check"/></svg></span>
+                          <span class="l-n">3.4</span>
+                          <span class="l-t">La prueba del libro (book test)</span>
+                          <span class="l-d">30 min</span>
+                        </button>
+                      </li>
+                    </ol>
+                    <p class="b-locknote" hidden>
+                      <svg class="ic"><use href="#i-lock"/></svg>
+                      Completa el bloque anterior para marcar lecciones.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Bloque 04 -->
+            <article class="bloque" data-b="3">
+              <h3 class="b-h">
+                <button class="b-head" type="button" aria-expanded="false" aria-controls="bp3">
+                  <span class="b-num">04</span>
+                  <span>
+                    <span class="b-title">Escenario y ética</span>
+                    <span class="b-desc">Llevarlo al mundo real: presencia, público en vivo y una rutina propia como graduación.</span>
+                  </span>
+                  <span class="b-side">
+                    <span class="chip b-chip"><i></i>Bloqueado</span>
+                    <span class="b-meta">4 LECCIONES · 1 H 30 · <span class="b-count">0/4</span></span>
+                  </span>
+                  <svg class="ic b-chev"><use href="#i-chev"/></svg>
+                </button>
+              </h3>
+              <div class="b-panel" id="bp3">
+                <div>
+                  <div class="b-inner">
+                    <div class="b-bar"><i></i></div>
+                    <ol>
+                      <li>
+                        <button class="leccion" type="button" data-l="3-0" aria-pressed="false">
+                          <span class="box"><svg class="ic"><use href="#i-check"/></svg></span>
+                          <span class="l-n">4.1</span>
+                          <span class="l-t">Presencia y manejo del público</span>
+                          <span class="l-d">22 min</span>
+                        </button>
+                      </li>
+                      <li>
+                        <button class="leccion" type="button" data-l="3-1" aria-pressed="false">
+                          <span class="box"><svg class="ic"><use href="#i-check"/></svg></span>
+                          <span class="l-n">4.2</span>
+                          <span class="l-t">Pre-show y trabajo de sala</span>
+                          <span class="l-d">26 min</span>
+                        </button>
+                      </li>
+                      <li>
+                        <button class="leccion" type="button" data-l="3-2" aria-pressed="false">
+                          <span class="box"><svg class="ic"><use href="#i-check"/></svg></span>
+                          <span class="l-n">4.3</span>
+                          <span class="l-t">Del salón al escenario</span>
+                          <span class="l-d">20 min</span>
+                        </button>
+                      </li>
+                      <li>
+                        <button class="leccion" type="button" data-l="3-3" aria-pressed="false">
+                          <span class="box"><svg class="ic"><use href="#i-check"/></svg></span>
+                          <span class="l-n">4.4</span>
+                          <span class="l-t">Tu rutina final de graduación</span>
+                          <span class="l-d">22 min</span>
+                        </button>
+                      </li>
+                    </ol>
+                    <p class="b-locknote" hidden>
+                      <svg class="ic"><use href="#i-lock"/></svg>
+                      Completa el bloque anterior para marcar lecciones.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MÉTODO ================= -->
+      <section class="metodo" id="metodo">
+        <div class="wrap metodo-grid">
+          <div class="metodo-left" data-rev>
+            <p class="eyebrow">El método</p>
+            <h2>El método del silencio</h2>
+            <p>No hay dones ni energía misteriosa. Hay un ciclo de cuatro pasos que se repite hasta que la técnica desaparece y solo queda la naturalidad.</p>
+            <div class="regla"><svg class="ic"><use href="#i-mask"/></svg>REGLA ÚNICA: EL MÉTODO NUNCA SE EXHIBE.</div>
+          </div>
+          <div class="pasos">
+            <div class="paso" data-rev>
+              <span class="n">P.01</span>
+              <div>
+                <h4>Observa</h4>
+                <p>Antes de hablar, calibra: postura, ritmo, respiración, qué mira y qué evita. La información está a la vista de quien se toma el tiempo.</p>
+              </div>
+            </div>
+            <div class="paso" data-rev>
+              <span class="n">P.02</span>
+              <div>
+                <h4>Registra</h4>
+                <p>Anota hipótesis y resultados después de cada práctica. El mentalismo se entrena con datos, no con corazonadas.</p>
+              </div>
+            </div>
+            <div class="paso" data-rev>
+              <span class="n">P.03</span>
+              <div>
+                <h4>Practica en silencio</h4>
+                <p>Repite cada técnica hasta que nadie note el esfuerzo. Frente al espejo, con un amigo, con desconocidos. La naturalidad es el método.</p>
+              </div>
+            </div>
+            <div class="paso" data-rev>
+              <span class="n">P.04</span>
+              <div>
+                <h4>No reveles</h4>
+                <p>El secreto protege el asombro. Se comparte con quien practica, nunca con quien solo mira. Callar también es una habilidad.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SILENCIO ================= -->
+      <section class="silencio" id="silencio">
+        <div class="wrap" data-rev>
+          <svg class="ic"><use href="#i-mask"/></svg>
+          <blockquote>«El que observa todo y no dice nada, lo entiende todo.»</blockquote>
+          <cite>— PRINCIPIO DEL CURSO</cite>
+          <p class="ethic"><b>Sin afirmaciones paranormales</b> · Sin explotar a nadie · Asombro honesto</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+      <div class="wrap">
+        <div class="foot-grid">
+          <div>
+            <a class="wordmark" href="#inicio"><svg class="ic"><use href="#i-mask"/></svg>EL OBSERVADOR</a>
+            <p class="foot-tag">Un curso de mentalismo hecho con calma, en negro y en silencio.</p>
+          </div>
+          <div>
+            <p class="foot-h">NAVEGAR</p>
+            <div class="foot-links">
+              <a href="#temario">Temario</a>
+              <a href="#metodo">Método</a>
+              <a href="#silencio">Silencio</a>
+            </div>
+          </div>
+          <div>
+            <p class="foot-h">EN CIFRAS</p>
+            <div class="foot-meta">
+              <span><b>04</b> BLOQUES PROGRESIVOS</span>
+              <span><b>16</b> LECCIONES</span>
+              <span><b>6 H 45</b> DE PRÁCTICA</span>
+              <span><b>00</b> PODERES SOBRENATURALES</span>
+            </div>
+          </div>
+        </div>
+        <div class="foot-bottom">
+          <span>© 2026 EL OBSERVADOR</span>
+          <span>OBSERVA · ESCUCHA · CALLA</span>
+        </div>
+      </div>
+    </footer>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
