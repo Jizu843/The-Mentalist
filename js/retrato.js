@@ -28,7 +28,7 @@ export function initRetrato() {
   });
 
   // tono: negativo integrado al fondo negro, u original
-  let treated = LS.get("obs.tone", "negro") !== "original";
+  let treated = LS.get("obs.tone", "original") !== "original";
 
   function applyTone() {
     retrato.classList.toggle("treated", treated);
