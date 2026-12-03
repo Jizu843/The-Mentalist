@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-labelledby="t">
+  <title id="t">El Observador — ilustración lineal de un hombre con mascarilla</title>
+  <rect width="400" height="400" fill="#f2efe8"/>
+  <g fill="none" stroke="#16161a" stroke-width="2" opacity=".5">
+    <path d="M30 46V30h16M370 46V30h-16M30 354v16h16M370 354v16h-16"/>
+  </g>
+  <g fill="none" stroke="#16161a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M96 330c16-40 48-62 104-62s88 22 104 62"/>
+    <path d="M176 234v34M224 234v34"/>
+    <path d="M200 72c-42 0-70 30-70 74 0 18 4 36 12 52 12 24 32 42 58 42s46-18 58-42c8-16 12-34 12-52 0-44-28-74-70-74Z"/>
+    <path d="M130 146c-12-2-18 6-14 16 3 8 10 12 16 10M270 146c12-2 18 6 14 16-3 8-10 12-16 10"/>
+    <path d="M156 140c9-6 21-6 30 0M214 140c9-6 21-6 30 0"/>
+    <path d="M150 178c-12-4-19-10-22-18M250 178c12-4 19-10 22-18"/>
+  </g>
+  <circle cx="171" cy="146" r="4.5" fill="#16161a"/>
+  <circle cx="229" cy="146" r="4.5" fill="#16161a"/>
+  <path d="M150 176c32-10 68-10 100 0 5 24-1 47-14 60-19 17-53 17-72 0-13-13-19-36-14-60Z" fill="#16161a"/>
+  <g fill="none" stroke="#f2efe8" stroke-width="4" stroke-linecap="round">
+    <path d="M166 198c22 6 46 6 68 0M170 216c19 6 41 6 60 0"/>
+  </g>
+  <text x="200" y="376" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="13" letter-spacing="5" fill="#16161a">REG. 001</text>
+</svg>
