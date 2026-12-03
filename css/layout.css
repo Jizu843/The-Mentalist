@@ -1,0 +1,157 @@
+/* ============================================================
+   LAYOUT — nav, hero, secciones y footer (+ responsive)
+   ============================================================ */
+
+/* ---- NAV ---- */
+#nav {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--nav); z-index: 50;
+  background: rgba(10, 10, 12, 0.88);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line); transition: box-shadow 0.3s;
+}
+#nav.scrolled { box-shadow: 0 12px 30px -18px rgba(0, 0, 0, 0.9); }
+#nav .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.wordmark {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--mono); font-size: 13px; letter-spacing: 0.2em; color: var(--ink);
+}
+.wordmark .ic { width: 20px; height: 20px; color: var(--mut); }
+.navlinks { display: flex; gap: 26px; }
+.navlinks a { font-size: 13.5px; color: var(--mut); position: relative; padding: 4px 0; transition: color 0.2s; }
+.navlinks a:hover { color: var(--ink); }
+.navlinks a.current { color: var(--ink); }
+.navlinks a.current::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: var(--ink);
+}
+
+/* ---- HERO ---- */
+.hero {
+  padding: calc(var(--nav) + 72px) 0 84px; position: relative;
+  background:
+    radial-gradient(900px 620px at 78% 28%, #131318, transparent 62%),
+    radial-gradient(720px 520px at 12% 85%, #0f0e0c, transparent 60%),
+    var(--bg);
+}
+.hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 64px; align-items: center; }
+.eyebrow {
+  font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.26em;
+  color: var(--faint); text-transform: uppercase;
+}
+.hero h1 {
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(46px, 6.4vw, 78px); line-height: 1.02; letter-spacing: 0.005em;
+  margin: 22px 0 24px;
+}
+.hero h1 em { font-style: italic; color: var(--mut); }
+.lead { color: var(--mut); font-size: 17px; line-height: 1.75; max-width: 52ch; }
+.cta-row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 32px; }
+.hero-meta { margin-top: 30px; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.18em; color: var(--faint); }
+.hero-meta b { color: var(--mut); font-weight: 500; }
+
+/* ---- PRINCIPIOS ---- */
+.principios { border-block: 1px solid var(--line); background: var(--bg2); }
+.principios .wrap { display: grid; grid-template-columns: repeat(3, 1fr); }
+.principio { padding: 38px 30px 40px; border-left: 1px solid var(--line); }
+.principio:first-child { border-left: 0; padding-left: 0; }
+.principio .n { font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; color: var(--faint); }
+.principio h3 { font-family: var(--serif); font-weight: 400; font-size: 24px; margin: 12px 0 8px; }
+.principio p { font-size: 14px; color: var(--mut); line-height: 1.7; }
+
+/* ---- TEMARIO (contenedor; los bloques viven en components.css) ---- */
+.temario { padding: 96px 0; }
+.sec-head { max-width: 640px; margin-bottom: 40px; }
+.sec-head h2 {
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(34px, 4.4vw, 50px); line-height: 1.08; margin: 16px 0 14px;
+}
+.sec-head p { color: var(--mut); font-size: 15.5px; line-height: 1.75; }
+
+/* ---- MÉTODO ---- */
+.metodo { padding: 96px 0; border-top: 1px solid var(--line); background: var(--bg2); }
+.metodo-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 72px; align-items: start; }
+.metodo-left { position: sticky; top: calc(var(--nav) + 32px); }
+.metodo-left h2 {
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(32px, 4vw, 46px); line-height: 1.1; margin: 16px 0 16px;
+}
+.metodo-left p { color: var(--mut); font-size: 15.5px; line-height: 1.75; max-width: 44ch; }
+.regla {
+  display: flex; align-items: center; gap: 12px; margin-top: 28px; padding: 16px 18px;
+  border: 1px solid var(--line);
+  font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.1em; color: var(--mut);
+}
+.regla .ic { width: 20px; height: 20px; color: var(--faint); }
+.pasos { display: flex; flex-direction: column; }
+.paso { display: grid; grid-template-columns: 52px 1fr; gap: 20px; padding: 28px 0; border-bottom: 1px solid var(--line); }
+.paso:first-child { padding-top: 6px; }
+.paso:last-child { border-bottom: 0; }
+.paso .n { font-family: var(--mono); font-size: 12px; color: var(--faint); letter-spacing: 0.14em; padding-top: 7px; }
+.paso h4 { font-family: var(--serif); font-weight: 400; font-size: 25px; margin-bottom: 7px; }
+.paso p { font-size: 14.5px; color: var(--mut); line-height: 1.7; max-width: 52ch; }
+
+/* ---- SILENCIO ---- */
+.silencio {
+  padding: 120px 0; text-align: center; border-top: 1px solid var(--line);
+  background: radial-gradient(700px 420px at 50% 40%, #111114, transparent 65%), var(--bg);
+}
+.silencio .ic { width: 38px; height: 38px; color: var(--faint); margin: 0 auto 30px; }
+.silencio blockquote {
+  font-family: var(--serif); font-style: italic; font-weight: 400;
+  font-size: clamp(28px, 4.4vw, 46px); line-height: 1.25; max-width: 24ch; margin: 0 auto;
+}
+.silencio cite {
+  display: block; margin-top: 26px; font-family: var(--mono); font-style: normal;
+  font-size: 11px; letter-spacing: 0.26em; color: var(--faint);
+}
+.ethic { margin-top: 38px; font-size: 13.5px; color: var(--mut); }
+.ethic b { color: var(--ok); font-weight: 500; }
+
+/* ---- FOOTER ---- */
+footer { border-top: 1px solid var(--line); padding: 56px 0 40px; background: var(--bg2); }
+.foot-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 40px; }
+.foot-grid .wordmark { margin-bottom: 14px; }
+.foot-tag { font-size: 13.5px; color: var(--mut); max-width: 30ch; line-height: 1.7; }
+.foot-h { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.22em; color: var(--faint); margin-bottom: 16px; }
+.foot-links { display: flex; flex-direction: column; gap: 10px; }
+.foot-links a { font-size: 14px; color: var(--mut); transition: color 0.2s; width: fit-content; }
+.foot-links a:hover { color: var(--ink); }
+.foot-meta {
+  display: flex; flex-direction: column; gap: 10px;
+  font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.1em; color: var(--mut);
+}
+.foot-meta span b { color: var(--ink); font-weight: 500; }
+.foot-bottom {
+  margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; color: var(--faint);
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 960px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 52px; }
+  .retrato { justify-self: start; max-width: 380px; }
+  .metodo-grid { grid-template-columns: 1fr; gap: 44px; }
+  .metodo-left { position: static; }
+  .principios .wrap { grid-template-columns: 1fr; }
+  .principio { border-left: 0; border-top: 1px solid var(--line); padding: 30px 0; }
+  .principio:first-child { border-top: 0; }
+}
+@media (max-width: 720px) {
+  .navlinks { gap: 16px; }
+  .navlinks a { font-size: 12.5px; }
+  #nav .btn { display: none; }
+  .wordmark { font-size: 11.5px; letter-spacing: 0.14em; }
+  .hero { padding-top: calc(var(--nav) + 48px); }
+  .foot-grid { grid-template-columns: 1fr; gap: 32px; }
+  .temario, .metodo { padding: 72px 0; }
+  .silencio { padding: 88px 0; }
+}
+/* B9: que el nav respire en pantallas de ~320px */
+@media (max-width: 400px) {
+  .wrap { padding: 0 16px; }
+  #nav .wrap { gap: 12px; }
+  .wordmark { font-size: 10.5px; letter-spacing: 0.1em; }
+  .wordmark .ic { width: 16px; height: 16px; }
+  .navlinks { gap: 10px; }
+  .navlinks a { font-size: 11.5px; }
+}
