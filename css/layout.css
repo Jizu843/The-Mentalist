@@ -139,14 +139,13 @@ footer { border-top: 1px solid var(--line); padding: 56px 0 40px; background: va
 @media (max-width: 720px) {
   .navlinks { gap: 16px; }
   .navlinks a { font-size: 12.5px; }
-  #nav .btn { display: none; }
   .wordmark { font-size: 11.5px; letter-spacing: 0.14em; }
   .hero { padding-top: calc(var(--nav) + 48px); }
   .foot-grid { grid-template-columns: 1fr; gap: 32px; }
   .temario, .metodo { padding: 72px 0; }
   .silencio { padding: 88px 0; }
 }
-/* B9: que el nav respire en pantallas de ~320px */
+/* que el nav respire en pantallas de ~320px */
 @media (max-width: 400px) {
   .wrap { padding: 0 16px; }
   #nav .wrap { gap: 12px; }
