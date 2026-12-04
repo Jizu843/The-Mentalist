@@ -6,7 +6,7 @@
     <title>El Observador — Curso de Mentalismo</title>
     <meta name="description" content="Curso de mentalismo en cuatro bloques progresivos: observación, sugestión, forzaje y rutina. Técnica, ética y silencio. Sin afirmaciones paranormales.">
     <meta name="theme-color" content="#0a0a0c">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Crect%20width='24'%20height='24'%20rx='5'%20fill='%230a0a0c'/%3E%3Ccircle%20cx='12'%20cy='12'%20r='5'%20fill='none'%20stroke='%23ece8df'%20stroke-width='1.8'/%3E%3Ccircle%20cx='12'%20cy='12'%20r='1.6'%20fill='%23ece8df'/%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Crect%20width='24'%20height='24'%20rx='5'%20fill='%230a0a0c'/%3E%3Cg%20fill='none'%20stroke='%23ece8df'%20stroke-width='1.6'%20stroke-linecap='round'%3E%3Cpath%20d='M4%2011.5Q12%208.5%2020%2011.5'%20stroke-width='2'/%3E%3Cpath%20d='M4%2011.5Q12%2017.5%2020%2011.5'/%3E%3Cpath%20d='M7.3%2013.6l-1.1%201.5M12%2014.5v2M16.7%2013.6l1.1%201.5'/%3E%3C/g%3E%3Ccircle%20cx='12'%20cy='12.3'%20r='1.5'%20fill='%23ece8df'/%3E%3C/svg%3E">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +22,7 @@
   <body>
     <!-- Sprite de iconos: se queda inline (externalizarlo rompe <use> en algunos Safari) -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-      <symbol id="i-mask" viewBox="0 0 24 24"><path d="M7 8C9 6.5 15 6.5 17 8c1.5 2.5 1.5 5.5 0 7.5-2 2-8 2-10 0C5.5 13.5 5.5 10.5 7 8Z"/><path d="M8.5 10.5Q12 11.5 15.5 10.5M8.5 13Q12 14 15.5 13"/><path d="M7 9C4.5 9 4 12 6.5 13M17 9c2.5 0 3 3 .5 4"/></symbol>
+      <symbol id="i-eye-half" viewBox="0 0 24 24"><path d="M3 11.5Q12 8.5 21 11.5" stroke-width="2.2"/><path d="M3 11.5Q12 17.5 21 11.5"/><circle cx="12" cy="12.3" r="1.5" fill="currentColor" stroke="none"/><path d="M7 13.6l-1.1 1.5M12 14.5v2M17 13.6l1.1 1.5"/></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></symbol>
       <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
       <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
@@ -33,13 +33,12 @@
     <!-- ================= NAV ================= -->
     <header id="nav">
       <div class="wrap">
-        <a class="wordmark" href="#inicio"><svg class="ic"><use href="#i-mask"/></svg>EL OBSERVADOR</a>
+        <a class="wordmark" href="#inicio"><svg class="ic"><use href="#i-eye-half"/></svg>EL OBSERVADOR</a>
         <nav class="navlinks" aria-label="Secciones">
           <a href="#temario" data-spy>Temario</a>
           <a href="#metodo" data-spy>Método</a>
           <a href="#silencio" data-spy>Silencio</a>
         </nav>
-        <a class="btn btn-solid btn-sm" href="#temario">Empezar el bloque 01</a>
       </div>
     </header>
 
@@ -58,17 +57,17 @@
             <p class="hero-meta"><b>04</b> BLOQUES · <b>16</b> LECCIONES · <b>6 H 45</b> · <b>00</b> PODERES</p>
           </div>
 
-          <figure class="retrato" id="retrato">
+          <!-- Solo el marco y la imagen: sin hover, sin textos, B&N fijo por CSS -->
+          <figure class="retrato">
             <span class="tick tl"></span>
             <span class="tick tr"></span>
             <span class="tick bl"></span>
             <span class="tick br"></span>
-          
+
             <div class="retrato-img" id="imgWrap">
-              <!-- ajusta el alt para describir lo que se vea en tu imagen real -->
               <img id="obsImg" src="assets/img/observador.png" alt="El Observador — personaje misterioso" decoding="async">
             </div>
-          
+
             <div class="img-fallback" id="imgFallback" hidden>
               <div>
                 <svg class="ic"><use href="#i-eye"/></svg>
@@ -78,17 +77,6 @@
                 </div>
               </div>
             </div>
-          
-            <figcaption>
-              <div class="retrato-cap">
-                <span>REG. 001 — EL OBSERVADOR</span>
-                <span class="estado"><i></i>EN SILENCIO</span>
-              </div>
-              <div class="retrato-tools">
-                <span>ARCHIVO LOCAL · PNG</span>
-                <button class="mini-btn" id="toneBtn" type="button" aria-pressed="false">VER EN NEGRO</button>
-              </div>
-            </figcaption>
           </figure>
         </div>
       </section>
@@ -399,7 +387,7 @@
             <p class="eyebrow">El método</p>
             <h2>El método del silencio</h2>
             <p>No hay dones ni energía misteriosa. Hay un ciclo de cuatro pasos que se repite hasta que la técnica desaparece y solo queda la naturalidad.</p>
-            <div class="regla"><svg class="ic"><use href="#i-mask"/></svg>REGLA ÚNICA: EL MÉTODO NUNCA SE EXHIBE.</div>
+            <div class="regla"><svg class="ic"><use href="#i-eye-half"/></svg>REGLA ÚNICA: EL MÉTODO NUNCA SE EXHIBE.</div>
           </div>
           <div class="pasos">
             <div class="paso" data-rev>
@@ -437,7 +425,7 @@
       <!-- ================= SILENCIO ================= -->
       <section class="silencio" id="silencio">
         <div class="wrap" data-rev>
-          <svg class="ic"><use href="#i-mask"/></svg>
+          <svg class="ic"><use href="#i-eye-half"/></svg>
           <blockquote>«El que observa todo y no dice nada, lo entiende todo.»</blockquote>
           <cite>— PRINCIPIO DEL CURSO</cite>
           <p class="ethic"><b>Sin afirmaciones paranormales</b> · Sin explotar a nadie · Asombro honesto</p>
@@ -450,7 +438,7 @@
       <div class="wrap">
         <div class="foot-grid">
           <div>
-            <a class="wordmark" href="#inicio"><svg class="ic"><use href="#i-mask"/></svg>EL OBSERVADOR</a>
+            <a class="wordmark" href="#inicio"><svg class="ic"><use href="#i-eye-half"/></svg>EL OBSERVADOR</a>
             <p class="foot-tag">Un curso de mentalismo hecho con calma, en negro y en silencio.</p>
           </div>
           <div>
